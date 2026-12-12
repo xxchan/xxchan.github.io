@@ -11,20 +11,11 @@ const years = [...new Set(posts.map(post => post.date.slice(0, 4)))];
 ---
 <BaseLayout locale="zh">
   <section id="posts" aria-label="文章">
-    <div class="tools" role="search" inert>
-      <label class="query">
-        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 6 6"/>
-        </svg>
-        <input type="search" aria-label="搜索标题" placeholder="搜索标题" autocomplete="off" />
-      </label>
-      <div role="group" aria-label="按语言筛选">
-        <button data-lang="all">全部 <span id="count">{posts.length}</span></button>
-        <button data-lang="zh">中文</button>
-        <button data-lang="en">English</button>
-      </div>
+    <div class="tools" role="group" aria-label="按语言筛选" hidden>
+      <button data-lang="all">全部 {posts.length}</button>
+      <button data-lang="zh">中文</button>
+      <button data-lang="en">English</button>
     </div>
-    <noscript><style is:inline>.tools { display: none }</style></noscript>
     <div id="results">
       {years.map(year => (
         <section>
@@ -46,24 +37,19 @@ const years = [...new Set(posts.map(post => post.date.slice(0, 4)))];
         </section>
       ))}
     </div>
-    <p class="no-match" role="status" hidden>没有匹配的文章。<button>清除筛选</button></p>
   </section>
 </BaseLayout>
 <script>
   function setupList() {
     if (!document.querySelector('#results')) return;
-    const input = document.querySelector<HTMLInputElement>('.query input')!;
     const buttons = document.querySelectorAll<HTMLButtonElement>('[data-lang]');
     const sections = document.querySelectorAll<HTMLElement>('#results section');
-    const empty = document.querySelector<HTMLElement>('.no-match')!;
     const params = new URLSearchParams(location.search);
     let locale = params.get('lang') || 'all';
     if (!['all', 'zh', 'en'].includes(locale)) locale = 'all';
-    input.value = params.get('q') || '';
 
     function filter() {
-      const q = input.value.trim().toLowerCase();
-      let matches = 0, visible = 0;
+      let visible = 0;
       for (const button of buttons) {
         button.setAttribute('aria-pressed', String(button.dataset.lang === locale));
       }
@@ -72,12 +58,8 @@ const years = [...new Set(posts.map(post => post.date.slice(0, 4)))];
         for (const entry of section.querySelectorAll<HTMLElement>('.entry')) {
           const row = entry.querySelector<HTMLAnchorElement>('[data-locale]')!;
           const other = entry.querySelector<HTMLAnchorElement>('.alternative');
-          const match = (link: HTMLElement) => link.querySelector('.post-title')!.textContent!.toLowerCase().includes(q);
-          const primaryMatch = match(row);
-          const englishMatch = other && match(other);
-          if (primaryMatch || englishMatch) matches++;
-          const showPrimary = primaryMatch && (locale === 'all' || row.dataset.locale === locale);
-          const showEnglish = !!englishMatch && locale !== 'zh' && !showPrimary;
+          const showPrimary = locale === 'all' || row.dataset.locale === locale;
+          const showEnglish = !!other && locale === 'en' && !showPrimary;
           entry.hidden = !showPrimary && !showEnglish;
           if (other) {
             // Keep the date linked to the visible version when showing the translated title.
@@ -100,23 +82,18 @@ const years = [...new Set(posts.map(post => post.date.slice(0, 4)))];
         }
         section.hidden = visible === start;
       }
-      document.querySelector('#count')!.textContent = String(matches);
-      empty.hidden = visible > 0;
     }
     function update() {
       filter();
       const url = new URL(location.href);
-      if (input.value) url.searchParams.set('q', input.value);
-      else url.searchParams.delete('q');
+      url.searchParams.delete('q');
       if (locale !== 'all') url.searchParams.set('lang', locale);
       else url.searchParams.delete('lang');
       history.replaceState(history.state, '', url);
     }
-    input.addEventListener('input', update);
     buttons.forEach(button => button.onclick = () => {locale = button.dataset.lang!; update()});
-    empty.querySelector('button')!.onclick = () => { input.value = ''; locale = 'all'; update(); input.focus() };
     filter();
-    document.querySelector('.tools')!.removeAttribute('inert');
+    document.querySelector<HTMLElement>('.tools')!.hidden = false;
     if (location.hash === '#archive') document.querySelector('#posts')!.scrollIntoView();
 
     // Preserve the filtered list and position for the article's return link as well as browser Back.
