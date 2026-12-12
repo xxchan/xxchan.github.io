@@ -1,6 +1,5 @@
 :root {
   --sans: 'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif;
-  --serif: 'Literata Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
   --body: 'DM Sans Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
   --title: 'Archivo Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
@@ -115,20 +114,16 @@ button[aria-pressed=true] { color: var(--accent); text-decoration: underline; te
 .scrolled .mini { opacity: 1 }
 .reading-bar summary { list-style: none; padding: 10px 0; color: var(--accent) }
 .reading-bar summary::-webkit-details-marker { display: none }
-.settings summary { font: 600 18px var(--serif) }
 .panel { position: absolute; right: 0; top: 100%; padding: 12px 22px; width: max-content; max-width: 100%; max-height: 66vh; overflow: auto; border: 1px solid var(--thin); background: var(--paper); box-shadow: 0 10px 40px #152c381a }
 .panel a { display: block; color: inherit; padding: 6px 0; line-height: 1.5 }
-.settings .panel { display: flex; gap: 18px; font-size: 15px }
-.settings button { min-height: 42px }
-.settings button:disabled { opacity: .45 }
 .track { position: absolute; bottom: -1px; height: 2px; width: 100%; transform: scaleX(0); transform-origin: left; background: var(--accent) }
 .paper { width: min(680px,90%); margin: auto; padding-top: clamp(42px,7vw,92px) }
 article > header { margin-bottom: 44px }
 .meta { display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: baseline; margin-bottom: 20px }
 article h1.post-title { font-size: clamp(30px,4.6vw,46px); line-height: 1.36; color: var(--accent) }
 .return-home { display: block; padding-top: 20px; margin-top: 62px; border-top: 1px solid var(--thin); font-size: 14px }
-.prose { display: flow-root; font-family: var(--body); font-size: calc(17px + var(--step, 0px)); line-height: 1.86 }
-[lang=en] .prose { font-size: calc(19px + var(--step, 0px)); line-height: 1.6 }
+.prose { display: flow-root; font-family: var(--body); font-size: 17px; line-height: 1.86 }
+[lang=en] .prose { font-size: 19px; line-height: 1.6 }
 [lang|=zh] .prose { font-variant-east-asian: simplified }
 .prose p,.prose>ul,.prose>ol { margin: 0 0 1.15em }
 .prose li>p { margin-bottom: .4em }
@@ -158,8 +153,8 @@ article h1.post-title { font-size: clamp(30px,4.6vw,46px); line-height: 1.36; co
   .meta { margin-bottom: 12px }
   article h1.post-title { font-size: clamp(23px,6.8vw,32px) }
   [lang=en] article h1.post-title { font-size: 30px }
-  .prose { font-size: calc(16px + var(--step, 0px)); line-height: 1.8 }
-  [lang=en] .prose { font-size: calc(18px + var(--step, 0px)); line-height: 1.56 }
+  .prose { font-size: 16px; line-height: 1.8 }
+  [lang=en] .prose { font-size: 18px; line-height: 1.56 }
   .prose blockquote { padding-left: .8em }
   .prose pre { padding: 14px; font-size: 13px }
   .prose :is(ol,ul) { padding-inline-start: 1.24em }
