@@ -5,11 +5,11 @@ interface Props { home: boolean }
 const { home } = Astro.props;
 ---
 <header class:list={['site-head', { masthead: home }]}>
-  {home ? <h1 class="signature"><Signature /></h1> : <a class="wordmark" href="/">xxchan</a>}
+  {home ? <h1 class="signature"><Signature /></h1> : <a class="wordmark" href="/" aria-label="xxchan 首页"><Signature compact /></a>}
   <nav aria-label="主导航">
     {!home && <a href="/">首页</a>}
     {!Astro.url.pathname.startsWith('/about') && <a href="/about/">关于</a>}
-    <a href="/rss.xml" aria-label="订阅 RSS" title="RSS">
+    <a data-astro-reload href="/rss.xml" aria-label="订阅 RSS" title="RSS">
       <svg viewBox="0 0 22 22" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" aria-hidden="true">
         <path d="M3 4a15 15 0 0 1 15 15M3 10a9 9 0 0 1 9 9"/>
         <circle fill="currentColor" stroke="none" cx="4.5" cy="17.5" r="2"/>

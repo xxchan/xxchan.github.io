@@ -1,0 +1,21 @@
+---
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+---
+<path fill="none" stroke="currentColor" stroke-width={compact ? 21 : 16} d="M22 128 C54 68 76 104 88 146 C108 218 128 221 166 160 M28 202 Q76 149 153 91 M168 114 C204 58 215 118 231 158 S267 218 311 154 M154 202 Q234 118 293 88"/>
+<path fill="none" stroke="currentColor" stroke-width={compact ? 22 : 17} d="M410 123 C439 59 344 82 320 153 S397 231 456 141 C553 0 488 -3 465 69 Q443 138 431 200 C465 131 516 78 539 99 C560 118 504 198 544 200 Q566 203 596 154"/>
+<path fill="none" stroke="currentColor" stroke-width={compact ? 21 : 16} d="M686 120 C671 67 613 104 593 157 C567 222 642 216 691 101 Q654 235 706 186 Q735 158 758 94 L732 195 C790 78 857 60 831 130 Q805 205 875 208"/>
+{compact ? (
+  <g stroke-linecap="round" transform="translate(844 32) rotate(-6 155 91)" stroke="currentColor" stroke-width="11" fill="none">
+    <path d="M66 140Q43 124 45 48L72 72Q93 65 110 69L130 39Q137 54 137 86Q156 135 108 137L56 141Q12 147 33 124L48 120M137 83C180 25 244 51 244 106Q244 151 114 140M239 119C290 111 249 36 288 23"/>
+    <path stroke-width="9" d="M69 98l10 4m26-2 11-6M164 62l13 17m9-25 12 15"/>
+  </g>
+) : (
+  <g>
+    <path fill="none" stroke="currentColor" stroke-width="5" d="M860 207 Q988 202 1131 181 Q1066 187 956 216"/>
+    <g stroke-linecap="round" transform="translate(844 32) rotate(-6 155 91)" stroke="currentColor" stroke-width="8" fill="none">
+    <path d="M71 139C54 128 45 99 47 53L69 74Q94 65 112 69L127 41Q136 57 136 84C152 117 124 135 106 136L62 142Q29 148 22 138T48 121M137 83Q170 33 216 58C248 74 260 127 221 137Q157 152 112 140M208 132Q121 125 116 144Q117 152 152 152M238 105C276 104 250 44 275 23C288 13 305 25 286 37C266 54 299 123 235 124"/>
+    <path stroke-width="5.6" d="M70 99l10 2m25-3 9-5M89 107l5 3 4-5M63 110l-37-2m33 10-36 4m99-13 29-7m-28 14 31 3M156 65l14 19m0-26 12 16m3-20 10 14M81 137l-1 5m9-5 1 6M130 141l2 7m7-6 2 6"/>
+    </g>
+  </g>
+)}

@@ -10,6 +10,7 @@
   color: #121218;
   background: white;
   font: 400 16px/1.6 var(--sans);
+  scrollbar-gutter: stable;
   scroll-padding-top: 66px;
   -webkit-text-size-adjust: 100%;
 }
@@ -25,24 +26,39 @@ button, summary { cursor: pointer }
 .site-head, .home, .site-foot { width: var(--measure); margin: auto }
 .site-head, .site-head nav, .site-foot, .tools, .tools div, .query, .entry { display: flex; align-items: center }
 .site-head, .site-foot, .tools { justify-content: space-between }
-.site-head { min-height: 84px; border-bottom: 2px solid }
+.site-head { min-height: 66px; border-bottom: 2px solid }
 .site-head a, .row, .site-foot a { color: inherit; text-decoration: none }
 .site-head a:hover, .row:hover, .site-foot a:hover { color: var(--accent) }
 .site-head nav { gap: 26px; font: 700 14px var(--sans) }
 .site-head nav a { padding: 10px 0 }
 .site-head svg { display: block }
-.wordmark { font: 600 30px var(--title); letter-spacing: -.03em }
-.masthead { border: 0; flex-direction: column; align-items: stretch; padding: 16px 0 34px }
-.masthead nav { order: -1; justify-content: flex-end }
-.signature { margin: 6px 0 0 }
+.site-head .wordmark { width: clamp(142px, 36vw, 172px); color: #a57212; padding-block: 7px }
+.wordmark svg { width: 100%; height: auto }
+.masthead { border: 0; flex-direction: column; align-items: stretch; padding: 12px 0 }
+.masthead nav { order: -1; align-self: flex-end }
+.signature { margin: 0 }
 .signature svg { width: 100%; height: auto; aspect-ratio: 1160 / 260 }
+@media (prefers-reduced-motion: no-preference) {
+  .signature svg, .wordmark svg { view-transition-name: signature }
+  .site-head nav { view-transition-name: navigation }
+  ::view-transition-group(signature) { animation-duration: 230ms; animation-timing-function: cubic-bezier(.22,.7,.25,1) }
+  /* Let the signature clear the author's portrait before revealing the new page. */
+  ::view-transition-old(root) { animation: leave 70ms ease-out both }
+  ::view-transition-new(root) { animation: leave 90ms 180ms ease-in reverse both }
+  ::view-transition-group(navigation) { animation-duration: 150ms }
+  @keyframes leave { from { opacity: 1 } to { opacity: 0 } }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none }
+}
 .site-foot { border-top: 1px solid var(--thin); margin-top: 58px; padding: 22px 0 42px; color: var(--mid); font-size: 13px }
 .page { width: min(680px,90%); margin: 52px auto; line-height: 1.8 }
 .page h2 { margin: 1.5em 0 .35em }
 .page li { margin: .4em 0 }
 .page img { max-width: 100% }
 #posts { border-top: 3px solid; scroll-margin-top: -50px }
-.tools { gap: 12px; padding: 12px 0; margin-bottom: 24px; border-bottom: 1px solid var(--thin) }
+.tools[inert] { visibility: hidden }
+.tools { gap: 12px; padding: 6px 0; margin-bottom: 16px; border-bottom: 1px solid var(--thin) }
 .query { gap: 10px; min-width: 0; flex: 1; max-width: 350px; color: var(--mid) }
 .query svg { flex: none }
 .query input { width: 100%; min-width: 0; color: #121218; padding: 6px 0 }
@@ -50,15 +66,15 @@ button, summary { cursor: pointer }
 .tools div { gap: 16px }
 .tools button { flex: none; font: 600 14px var(--title); color: var(--mid); padding: 9px 0 }
 button[aria-pressed=true] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px }
-#results h2 { font: 600 20px/1.35 var(--title); margin: 0 0 10px }
-#results section + section { margin-top: 38px }
+#results h2 { font: 600 20px/1.35 var(--title); margin: 0 0 6px }
+#results { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px }
 .entry { border-top: 1px solid var(--thin) }
-.row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 16px 0; flex: 1; font-size: 22px }
+.row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 11px 0; flex: 1; font-size: 22px }
 .row time, .meta { font: 400 12px var(--mono); color: var(--mid); letter-spacing: .02em }
 .post-title { font: 600 1em/1.4 var(--title); text-wrap: balance; font-synthesis: none }
 .post-title .han { font-weight: 700 }
-.post-title .unit { display: inline-block; max-width: 100% }
-.row:is(:hover,:focus-visible) .post-title { text-decoration: underline; text-decoration-thickness: 1px }
+.post-title .unit { display: inline-block; max-width: 100%; text-decoration: inherit }
+.row:is(:hover,:focus-visible) .post-title { text-decoration: underline 1px; text-decoration-skip-ink: none }
 .alternative:not(.row) { font: 500 13px var(--sans); padding: 12px 4px 12px 14px; text-decoration: none }
 .alternative:not(.row):hover { text-decoration: underline }
 .no-match { color: var(--mid); padding: 30px 0 }
@@ -66,16 +82,16 @@ button[aria-pressed=true] { color: var(--accent); text-decoration: underline; te
 @media (max-width: 740px) {
   .site-head { min-height: 62px }
   .site-head nav { font-size: 13px; gap: 18px }
-  .masthead { padding: 8px 0 24px }
-  .tools { gap: 8px; padding: 9px 0; margin-bottom: 18px }
+  .masthead { padding: 11px 0 12px }
+  .tools { gap: 8px; padding: 5px 0; margin-bottom: 14px }
   .tools div { gap: 10px }
   .tools button { font-size: 13px }
   .query { gap: 6px }
   .query svg { width: 14px }
   .query input::placeholder { font-size: 14px }
   #results h2 { font-size: 18px; margin-bottom: 7px }
-  #results section + section { margin-top: 28px }
-  .row { grid-template-columns: 40px minmax(0,1fr); gap: 10px; padding: 13px 0; font-size: 18px }
+  #results { gap: 20px }
+  .row { grid-template-columns: 40px minmax(0,1fr); gap: 10px; padding: 10px 0; font-size: 18px }
   .row time { font-size: 11px }
   .alternative:not(.row) { padding-left: 8px; font-size: 12px }
 }
