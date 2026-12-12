@@ -71,9 +71,16 @@ const lang = languageMap[post.data.locale ?? ''] ?? 'en';
         { giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app'
       );
     }
-    container.addEventListener('load', event => {
-      if (event.target instanceof HTMLIFrameElement) syncTheme();
-    }, true);
+    // The reader may switch themes while the iframe is still starting up.
+    // Its first height message confirms that the widget is running.
+    function onReady(event) {
+      if (event.origin !== 'https://giscus.app' || event.data?.giscus?.resizeHeight == null) return;
+      const frame = container.querySelector('iframe');
+      if (!frame || event.source !== frame.contentWindow) return;
+      window.removeEventListener('message', onReady);
+      syncTheme();
+    }
+    window.addEventListener('message', onReady);
     new MutationObserver(syncTheme).observe(document.documentElement, {
       attributes: true, attributeFilter: ['data-theme']
     });
