@@ -60,9 +60,8 @@ button, summary { cursor: pointer }
 .tools { position: absolute; top: 0; right: 0; height: 50px; gap: 16px }
 .tools button { flex: none; font: 600 14px var(--title); color: var(--mid); padding: 9px 0 }
 button[aria-pressed=true] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px }
-#results h2 { font: 600 20px/1.35 var(--title); margin: 0 0 11px }
+#results h2 { font: 600 20px/1.35 var(--title); margin: 0 0 6px }
 #results { padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
-.entry { border-top: 1px solid var(--thin) }
 .row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 11px 0; flex: 1; font-size: 22px }
 .row time, .meta { font: 400 12px var(--mono); color: var(--mid); letter-spacing: .02em }
 .post-title { font: 600 1em/1.4 var(--title); text-wrap: balance; font-synthesis: none }
@@ -77,7 +76,7 @@ button[aria-pressed=true] { color: var(--accent); text-decoration: underline; te
   .masthead { padding: 11px 0 12px }
   .tools { height: 46px; gap: 12px }
   .tools button { font-size: 13px }
-  #results h2 { font-size: 18px; margin-bottom: 11px }
+  #results h2 { font-size: 18px; margin-bottom: 6px }
   #results { padding-top: 11px; gap: 16px }
   .row { grid-template-columns: 40px minmax(0,1fr); gap: 10px; padding: 10px 0; font-size: 18px }
   .row time { font-size: 11px }
