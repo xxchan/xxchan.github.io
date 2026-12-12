@@ -20,6 +20,21 @@ importers:
       '@astrojs/sitemap':
         specifier: ^3.6.0
         version: 3.6.0
+      '@fontsource-variable/archivo':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/dm-sans':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/literata':
+        specifier: 5.3.1
+        version: 5.3.1
+      '@fontsource-variable/noto-sans-sc':
+        specifier: 5.3.2
+        version: 5.3.2
+      '@fontsource-variable/noto-serif-sc':
+        specifier: 5.3.2
+        version: 5.3.2
       astro:
         specifier: ^5.14.1
         version: 5.16.0(@types/node@24.10.1)(rollup@4.53.3)(tsx@4.20.6)(typescript@5.9.3)(yaml@2.8.1)
@@ -562,6 +577,21 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@fontsource-variable/archivo@5.3.1':
+    resolution: {integrity: sha512-kslyKExv7f1/M2puYDcNKh7cqWIBkkjKguP4cX2luuXuAW4Ogzz9DFvm6g8p92sozdTBUaxum0KNyrLvZt+DYg==}
+
+  '@fontsource-variable/dm-sans@5.3.1':
+    resolution: {integrity: sha512-0BcrkzE8zG/6tShi1iXIZ2HXRflTtgtKICxRGOOls/+oxrOhDRbDGdmHvRIe4DY6XcDVP6fukIQJGBSmNEygeg==}
+
+  '@fontsource-variable/literata@5.3.1':
+    resolution: {integrity: sha512-7RoXGs8zRVm1XR8YIkRrc07hTm+63elDGzMLqBpxI4k99USlITpRBhAYUK7gpl/rNY1ZrMGAdHbi9yg7omPthA==}
+
+  '@fontsource-variable/noto-sans-sc@5.3.2':
+    resolution: {integrity: sha512-mb8U97YKhpQdxfVJMRQr0jVWtP5yXObNSHzKTQ4NzwOd/A20pi0cOl1UFX1ZffqQ+HkBu/WplAZtMN/yjh4P8A==}
+
+  '@fontsource-variable/noto-serif-sc@5.3.2':
+    resolution: {integrity: sha512-lyLl4QZBve6DaVWpw6kyynjzpZibuStPnBZ8ZTS7DzayI0gTChcFk9LTI3X+ptfELSfHaSd5LMeGUsLZ+kZGIA==}
 
   '@img/colour@1.0.0':
     resolution: {integrity: sha512-A5P/LfWGFSl6nsckYtjw9da+19jB8hkJ6ACTGcDfEJ0aE+l2n2El7dsVM7UVHZQ9s2lmYMWlrS21YLy2IR1LUw==}
@@ -3360,6 +3390,16 @@ snapshots:
 
   '@esbuild/win32-x64@0.25.12':
     optional: true
+
+  '@fontsource-variable/archivo@5.3.1': {}
+
+  '@fontsource-variable/dm-sans@5.3.1': {}
+
+  '@fontsource-variable/literata@5.3.1': {}
+
+  '@fontsource-variable/noto-sans-sc@5.3.2': {}
+
+  '@fontsource-variable/noto-serif-sc@5.3.2': {}
 
   '@img/colour@1.0.0':
     optional: true

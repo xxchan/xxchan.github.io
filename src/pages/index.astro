@@ -1,28 +1,139 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import PostList from "../components/PostList.astro";
-import { getCollection } from "astro:content";
-import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
-import AuthorCard from "../components/AuthorCard.astro";
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostTitle from '../components/PostTitle.astro';
+import { getCollection } from 'astro:content';
+import { buildPostUrl } from '../utils/i18n';
 
-const posts = (
-  await getCollection(
-    "blog",
-    (_entry) =>
-      // entry.data.locale === 'en'
-      true
-  )
-).sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-const latestPosts = posts.slice(0, 10);
+import { groupPosts } from '../utils/postIndex';
+
+const posts = groupPosts(await getCollection('blog'));
+const years = [...new Set(posts.map(post => post.date.slice(0, 4)))];
 ---
-
-<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION}>
-  <section>
-    <h1>Latest posts</h1>
-    <PostList posts={latestPosts} showExcerpt />
-    <p>
-      <a href="/blog/">Browse all posts →</a>
-    </p>
-    <AuthorCard />
+<BaseLayout locale="zh">
+  <section id="posts" aria-label="文章">
+    <div class="tools" role="search" hidden>
+      <label class="query">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <circle cx="8" cy="8" r="6"/><path d="m12.5 12.5 6 6"/>
+        </svg>
+        <input type="search" aria-label="搜索标题" placeholder="搜索标题" autocomplete="off" />
+      </label>
+      <div role="group" aria-label="按语言筛选">
+        <button data-lang="all">全部 <span id="count">{posts.length}</span></button>
+        <button data-lang="zh">中文</button>
+        <button data-lang="en">English</button>
+      </div>
+    </div>
+    <div id="results">
+      {years.map(year => (
+        <section>
+          <h2>{year}</h2>
+          {posts.filter(p => p.date.startsWith(year)).map(({ primary, other, date }) => (
+            <div class="entry">
+              <a class="row" data-date={date} data-locale={primary.data.locale} href={buildPostUrl(primary)}>
+                <time datetime={date} aria-label={date}>{date.slice(5).replace('-', '.')}</time>
+                <span class="post-title" lang={primary.data.locale === 'zh' ? 'zh-CN' : 'en'}><PostTitle title={primary.data.title} /></span>
+              </a>
+              {other && (
+                <a class="alternative" lang="en" data-date={other.data.pubDate.toISOString().slice(0, 10)} href={buildPostUrl(other)} title={other.data.title}>
+                  <span class="short">EN</span>
+                  <span class="post-title" hidden><PostTitle title={other.data.title} /></span>
+                </a>
+              )}
+            </div>
+          ))}
+        </section>
+      ))}
+    </div>
+    <p class="no-match" role="status" hidden>没有匹配的文章。<button>清除筛选</button></p>
   </section>
 </BaseLayout>
+<script>
+  const input = document.querySelector<HTMLInputElement>('.query input')!;
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-lang]');
+  const sections = document.querySelectorAll<HTMLElement>('#results section');
+  const empty = document.querySelector<HTMLElement>('.no-match')!;
+  const params = new URLSearchParams(location.search);
+  let locale = params.get('lang') || 'all';
+  if (!['all', 'zh', 'en'].includes(locale)) locale = 'all';
+  input.value = params.get('q') || '';
+
+  function filter() {
+    const q = input.value.trim().toLowerCase();
+    let matches = 0, visible = 0;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.lang === locale));
+    }
+    for (const section of sections) {
+      const start = visible;
+      for (const entry of section.querySelectorAll<HTMLElement>('.entry')) {
+        const row = entry.querySelector<HTMLAnchorElement>('[data-locale]')!;
+        const other = entry.querySelector<HTMLAnchorElement>('.alternative');
+        const match = (link: HTMLElement) => link.querySelector('.post-title')!.textContent!.toLowerCase().includes(q);
+        const primaryMatch = match(row);
+        const englishMatch = other && match(other);
+        if (primaryMatch || englishMatch) matches++;
+        const showPrimary = primaryMatch && (locale === 'all' || row.dataset.locale === locale);
+        const showEnglish = !!englishMatch && locale !== 'zh' && !showPrimary;
+        entry.hidden = !showPrimary && !showEnglish;
+        if (other) {
+          // Keep the date linked to the visible version when showing the translated title.
+          const time = entry.querySelector('time')!;
+          const target = showEnglish ? other : row;
+          if (time.parentElement !== target) {
+            const date = target.dataset.date!;
+            time.dateTime = date;
+            time.setAttribute('aria-label', date);
+            time.textContent = date.slice(5).replace('-', '.');
+            target.prepend(time);
+          }
+          row.hidden = showEnglish;
+          other.hidden = locale === 'zh';
+          other.classList.toggle('row', showEnglish);
+          other.querySelector<HTMLElement>('.short')!.hidden = showEnglish;
+          other.querySelector<HTMLElement>('.post-title')!.hidden = !showEnglish;
+        }
+        if (!entry.hidden) visible++;
+      }
+      section.hidden = visible === start;
+    }
+    document.querySelector('#count')!.textContent = String(matches);
+    empty.hidden = visible > 0;
+  }
+  function update() {
+    filter();
+    const url = new URL(location.href);
+    if (input.value) url.searchParams.set('q', input.value);
+    else url.searchParams.delete('q');
+    if (locale !== 'all') url.searchParams.set('lang', locale);
+    else url.searchParams.delete('lang');
+    history.replaceState(history.state, '', url);
+  }
+  input.addEventListener('input', update);
+  buttons.forEach(button => button.onclick = () => {locale = button.dataset.lang!; update()});
+  empty.querySelector('button')!.onclick = () => { input.value = ''; locale = 'all'; update(); input.focus() };
+  document.querySelector<HTMLElement>('.tools')!.hidden = false;
+  filter();
+  if (location.hash === '#archive') document.querySelector('#posts')!.scrollIntoView();
+
+  // Preserve the filtered list and position for the article's return link as well as browser Back.
+  document.querySelector('#results')!.addEventListener('click', event => {
+    const link = (event.target as Element).closest('a');
+    if (!link || !(link instanceof HTMLAnchorElement)) return;
+    try {
+      sessionStorage.setItem('last-post', JSON.stringify({ post: link.pathname, search: location.search, y: scrollY }));
+    } catch {}
+  });
+  if (location.hash === '#resume') {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('last-post') || 'null');
+      if (saved?.search === location.search) {
+        // Wait for WebKit's own navigation scroll and the final line breaks.
+        window.addEventListener('pageshow', () => {
+          document.fonts.ready.then(() => requestAnimationFrame(() => scrollTo(0, saved.y)));
+        }, { once: true });
+      }
+    } catch {}
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+</script>

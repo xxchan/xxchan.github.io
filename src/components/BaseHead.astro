@@ -1,4 +1,10 @@
 ---
+import "@fontsource-variable/archivo";
+import "@fontsource-variable/dm-sans";
+import "@fontsource-variable/noto-serif-sc";
+import "@fontsource-variable/noto-sans-sc";
+import "@fontsource-variable/literata";
+import "@fontsource-variable/literata/wght-italic.css";
 import "../styles/global.css";
 
 export type ArticleMeta = {
@@ -39,8 +45,9 @@ function resolveAbsoluteUrl(path: string): string | null {
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.svg" />
 {canonicalURL && <link rel="canonical" href={canonicalURL} />}
+<link rel="alternate" type="application/rss+xml" href="/rss.xml" title="xxchan" />
 <title>{title}</title>
 {metaDescription && <meta name="description" content={metaDescription} />}
 <meta property="og:title" content={title} />

@@ -19,6 +19,7 @@ interface Props {
 
 const props = Astro.props as Props;
 const isArticle = props.ogType === 'article';
+const home = Astro.url.pathname === '/';
 const title = props.title ?? SITE_TITLE;
 const description =
   props.description ?? props.articleMeta?.description ?? (isArticle ? undefined : SITE_DESCRIPTION);
@@ -26,7 +27,7 @@ const locale = props.locale ?? DEFAULT_LOCALE;
 const alternates = props.alternates ?? [];
 ---
 
-<html lang={locale}>
+<html lang={locale === "zh" ? "zh-CN" : locale}>
   <head>
     <BaseHead
       title={title}
@@ -37,8 +38,8 @@ const alternates = props.alternates ?? [];
     />
   </head>
   <body>
-    <Header />
-    <main>
+    {!isArticle && <Header home={home} />}
+    <main class:list={{ home, page: !home && !isArticle }}>
       <slot />
     </main>
     <Footer />

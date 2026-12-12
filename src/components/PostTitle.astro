@@ -1,0 +1,9 @@
+---
+interface Props { title: string }
+const { title } = Astro.props;
+const han = /\p{Script=Han}/u;
+const parts = title.split(/(\p{Script=Han}+|Local Coding Agents)/u);
+---
+{parts.map(part => part === 'Local Coding Agents'
+  ? <span class="unit">{part}</span>
+  : han.test(part) ? <span lang="zh-CN" class="han">{part}</span> : part)}

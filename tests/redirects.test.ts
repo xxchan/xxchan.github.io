@@ -6,9 +6,18 @@ describe('legacy redirects', () => {
 
   it('maps legacy AI article to new blog route', () => {
     expect(redirects['/ai/2025/09/28/tool-eval.html']).toEqual({
-      destination: '/blog/2025-09-28-tool-eval/',
+      destination: '/zh/blog/2025-09-28-tool-eval/',
       status: 308,
     });
+  });
+
+  it('keeps blog links for localized Markdown and MDX entries', () => {
+    for (const slug of ['2020-09-02-intern-at-meituan', '2025-09-28-tool-eval', '2025-11-14-concurrent-local-coding-agents']) {
+      expect(redirects[`/blog/${slug}/`]).toEqual({
+        destination: `/zh/blog/${slug}/`,
+        status: 308,
+      });
+    }
   });
 
   it('keeps categories landing redirect intact', () => {
@@ -17,7 +26,7 @@ describe('legacy redirects', () => {
 
   it('derives category slug from front matter', () => {
     expect(redirects['/cs/2020/09/02/intern-at-meituan.html']).toEqual({
-      destination: '/blog/2020-09-02-intern-at-meituan/',
+      destination: '/zh/blog/2020-09-02-intern-at-meituan/',
       status: 308,
     });
   });

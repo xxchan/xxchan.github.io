@@ -9,7 +9,7 @@ interface SocialLink {
 const author = {
   name: 'xxchan',
   bio: 'Build something fun and useful.',
-  avatarSrc: 'https://avatars.githubusercontent.com/u/37948597?v=4',
+  avatarSrc: '/xxchan.png',
   avatarAlt: 'Portrait of xxchan',
 } as const;
 
@@ -74,85 +74,13 @@ const iconPaths: Record<SocialLink['icon'], string> = {
 </section>
 
 <style>
-  .author-card {
-    border-radius: 12px;
-    padding: 1.5rem;
-    background: transparent;
-    width: min(100%, 360px);
-    margin: 0 0 1.5rem;
-  }
-
-  .author-card__header {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-  }
-
-  .author-card__avatar {
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .author-card__name {
-    margin: 0;
-    font-size: 1.2rem;
-    font-weight: 600;
-    color: #1f2a44;
-  }
-
-  .author-card__bio {
-    margin: 0.25rem 0 0;
-    color: #4a5670;
-    font-size: 0.95rem;
-  }
-
-  .author-card__social {
-    margin: 1.25rem 0 0;
-    padding: 0;
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-  }
-
-  .author-card__social li {
-    flex: none;
-  }
-
-  .author-card__social a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.5rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid #ccd3ea;
-    background: #fff;
-    color: #1f2a44;
-    font-weight: 600;
-    font-size: 0.9rem;
-    text-decoration: none;
-    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
-  }
-
-  .author-card__social a:hover,
-  .author-card__social a:focus-visible {
-    border-color: #2f5bff;
-    color: #2f5bff;
-    background: #f1f4ff;
-  }
-
-  .author-card__icon {
-    display: inline-flex;
-    width: 1rem;
-    height: 1rem;
-  }
-
-  .author-card__icon svg {
-    width: 100%;
-    height: 100%;
-  }
-
-  .author-card__text {
-    line-height: 1;
-  }
+  .author-card { margin: 2.5rem 0; }
+  .author-card__header, .author-card__social, .author-card__social a { display: flex; gap: 1.25rem; align-items: center; }
+  .author-card__name { font: 600 1.85rem var(--title); }
+  .author-card__bio { color: var(--mid); font-size: 1rem; }
+  .author-card__avatar { width: 86px; height: 86px; border-radius: 50%; }
+  .author-card__social { list-style: none; padding: 0; margin: 1.25rem 0; flex-wrap: wrap; }
+  .author-card__social a { gap: .4rem; font-size: .9rem; }
+  .author-card__icon { display: inline-flex; width: 1rem; height: 1rem; }
+  .author-card__icon svg { width: 100%; height: 100%; }
 </style>

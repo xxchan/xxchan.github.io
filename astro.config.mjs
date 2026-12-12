@@ -45,9 +45,10 @@ function buildLegacyRedirects() {
     if (!match) continue;
 
     const [, year, month, day, legacySlug] = match;
-    const indexPath = path.join(blogDir, entry.name, 'index.md');
-
-    if (!fs.existsSync(indexPath)) continue;
+    const indexPath = ['index.md', 'index.mdx']
+      .map(file => path.join(blogDir, entry.name, file))
+      .find(file => fs.existsSync(file));
+    if (!indexPath) continue;
 
     const source = fs.readFileSync(indexPath, 'utf-8');
     const { data } = matter(source);
@@ -66,6 +67,11 @@ function buildLegacyRedirects() {
     }
   }
 
+  // Preserve links published before AI was renamed to AI Agent.
+  redirects['/ai/2025/09/28/tool-eval.html'] = {
+    destination: '/zh/blog/2025-09-28-tool-eval/',
+    status: 308,
+  };
   redirects['/categories/'] = '/tags/';
 
   return redirects;
