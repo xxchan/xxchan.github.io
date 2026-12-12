@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 import type { MarkdownHeading } from 'astro';
 interface Props { title: string; headings: readonly MarkdownHeading[]; }
 const { title, headings } = Astro.props;
@@ -8,11 +9,10 @@ const contents = headings.filter(h => h.depth <= 4);
   <div class="bar-inner">
     <a href="/" data-home>← 首页</a>
     <span class="mini" aria-hidden="true">{title}</span>
+    <ThemeToggle />
     <details class="settings" hidden>
-      <summary aria-label="调整字体和字号">Aa</summary>
+      <summary aria-label="调整字号">Aa</summary>
       <div class="panel">
-        <button data-face="serif">宋体</button>
-        <button data-face="sans">黑体</button>
         <button aria-label="缩小字号" data-step="-1">A−</button>
         <button aria-label="放大字号" data-step="1">A+</button>
       </div>
@@ -36,11 +36,9 @@ const contents = headings.filter(h => h.depth <= 4);
   const track = bar.querySelector<HTMLElement>('.track')!;
   const menus = bar.querySelectorAll('details');
   const settings = bar.querySelector<HTMLDetailsElement>('.settings')!;
-  const fonts = settings.querySelectorAll<HTMLButtonElement>('[data-face]');
   const steps = settings.querySelectorAll<HTMLButtonElement>('[data-step]');
-  let face = 'sans', size = 0;
+  let size = 0;
   try {
-    if (localStorage.getItem('reader-face') === 'serif') face = 'serif';
     size = Math.min(5, Math.max(-2, Number(localStorage.getItem('reader-size')) || 0));
     const last = JSON.parse(sessionStorage.getItem('last-post') || 'null');
     if (last?.post === location.pathname && typeof last.search === 'string' && (!last.search || last.search.startsWith('?'))) {
@@ -56,19 +54,15 @@ const contents = headings.filter(h => h.depth <= 4);
   function apply() {
     const anchor = scrollY > 100 && Array.from(article.querySelectorAll('p, li, pre, h2, h3')).find(el => el.getBoundingClientRect().bottom > 75);
     const top = anchor ? anchor.getBoundingClientRect().top : 0;
-    root.dataset.face = face;
     root.style.setProperty('--step', size + 'px');
-    fonts.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.face === face)));
     steps.forEach(b => b.disabled = b.dataset.step === '1' ? size >= 5 : size <= -2);
     if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - top);
     try {
-      localStorage.setItem('reader-face', face);
       localStorage.setItem('reader-size', String(size));
     } catch {}
     progress();
   }
   settings.hidden = false;
-  fonts.forEach(b => b.onclick = () => { face = b.dataset.face!; apply() });
   steps.forEach(b => b.onclick = () => { size += Number(b.dataset.step); apply() });
   menus.forEach(menu => menu.addEventListener('toggle', () => {
     if (menu.open) menus.forEach(other => { if (menu !== other) other.open = false });

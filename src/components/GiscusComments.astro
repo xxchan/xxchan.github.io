@@ -63,7 +63,20 @@ const lang = languageMap[post.data.locale ?? ''] ?? 'en';
     script.setAttribute('data-emit-metadata', '0');
     script.setAttribute('data-input-position', 'bottom');
     script.setAttribute('data-lang', container.dataset.discussionLang ?? 'en');
-    script.setAttribute('data-theme', 'light');
+    const theme = () => document.documentElement.dataset.theme === 'dark' ? 'dark_dimmed' : 'light';
+    script.setAttribute('data-theme', theme());
+    function syncTheme() {
+      script.setAttribute('data-theme', theme());
+      container.querySelector('iframe')?.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: theme() } } }, 'https://giscus.app'
+      );
+    }
+    container.addEventListener('load', event => {
+      if (event.target instanceof HTMLIFrameElement) syncTheme();
+    }, true);
+    new MutationObserver(syncTheme).observe(document.documentElement, {
+      attributes: true, attributeFilter: ['data-theme']
+    });
 
     container.dataset.giscusLoaded = 'true';
     container.appendChild(script);
@@ -82,7 +95,7 @@ const lang = languageMap[post.data.locale ?? ''] ?? 'en';
   }
 
   .post-comments__body {
-    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    border-top: 1px solid var(--thin);
     padding-top: 1.5rem;
   }
 </style>

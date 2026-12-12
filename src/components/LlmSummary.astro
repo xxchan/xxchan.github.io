@@ -67,13 +67,8 @@ const commandText = 'kimi --yolo -c "Generate a summary for <post>."';
 <style>
   .llm-summary {
     border-radius: 1rem;
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    background: radial-gradient(
-        circle at top left,
-        rgba(129, 140, 248, 0.15),
-        transparent 70%
-      ),
-      #fff;
+    border: 1px solid var(--thin);
+    background: var(--surface);
     padding: 0;
     box-shadow: 0 15px 45px rgba(15, 23, 42, 0.08);
     overflow: hidden;
@@ -104,20 +99,20 @@ const commandText = 'kimi --yolo -c "Generate a summary for <post>."';
     font-size: 0.75rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: rgba(15, 23, 42, 0.6);
+    color: var(--mid);
   }
 
   .llm-summary__header h3 {
     margin: 0;
     font-size: 1.2rem;
-    color: #0f172a;
+    color: var(--ink);
   }
 
   .llm-summary__chevron {
     width: 1rem;
     height: 1rem;
-    border-right: 2px solid rgba(15, 23, 42, 0.6);
-    border-bottom: 2px solid rgba(15, 23, 42, 0.6);
+    border-right: 2px solid var(--mid);
+    border-bottom: 2px solid var(--mid);
     transform: rotate(-45deg);
     transition: transform 0.2s ease;
   }
@@ -132,7 +127,7 @@ const commandText = 'kimi --yolo -c "Generate a summary for <post>."';
 
   .llm-summary__text {
     margin: 0 0 0.75rem;
-    color: rgba(15, 23, 42, 0.86);
+    color: var(--ink);
     line-height: 1.6;
   }
 
@@ -142,7 +137,7 @@ const commandText = 'kimi --yolo -c "Generate a summary for <post>."';
 
   .llm-summary__body :global(p) {
     margin: 0 0 0.75rem;
-    color: rgba(15, 23, 42, 0.86);
+    color: var(--ink);
     line-height: 1.6;
   }
 
@@ -153,17 +148,17 @@ const commandText = 'kimi --yolo -c "Generate a summary for <post>."';
   .llm-summary__footer {
     margin-top: 1rem;
     padding-top: 0.75rem;
-    border-top: 1px dashed rgba(15, 23, 42, 0.2);
+    border-top: 1px dashed var(--thin);
   }
 
   .llm-summary__footer small {
-    color: rgba(15, 23, 42, 0.6);
+    color: var(--mid);
     font-size: 0.85rem;
   }
 
   .llm-summary__footer code {
     font-size: 0.85rem;
-    background: rgba(15, 23, 42, 0.05);
+    background: var(--paper);
     padding: 0.1rem 0.3rem;
     border-radius: 0.35rem;
   }

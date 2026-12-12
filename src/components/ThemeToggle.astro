@@ -1,0 +1,23 @@
+<button class="theme-toggle" type="button" data-theme-toggle>
+  <span class="moon">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M20.8 14.2A9 9 0 0 1 9.8 3.1a9 9 0 1 0 11 11.1Z"/>
+    </svg>
+    <span class="visually-hidden">切换到深色模式</span>
+  </span>
+  <span class="sun">
+    <svg aria-hidden="true" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4.4"/>
+      <path d="M12 1.8v2.5M12 19.7v2.5M1.8 12h2.5m15.4 0h2.5M4.8 4.8l1.8 1.8m10.8 10.8 1.8 1.8M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8"/>
+    </svg>
+    <span class="visually-hidden">切换到浅色模式</span>
+  </span>
+</button>
+<style>
+  .theme-toggle { display: grid; place-items: center; width: 36px; height: 38px; margin-inline: -9px; flex: none }
+  svg { display: block; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  :global(html:not([data-theme])) .theme-toggle,
+  :global([data-theme=light]) .sun,
+  :global([data-theme=dark]) .moon { display: none }
+</style>

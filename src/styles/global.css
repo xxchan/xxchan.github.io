@@ -1,19 +1,38 @@
 :root {
   --sans: 'DM Sans Variable', 'Noto Sans SC Variable', 'PingFang SC', sans-serif;
   --serif: 'Literata Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
+  --body: 'DM Sans Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
   --title: 'Archivo Variable', 'Noto Serif SC Variable', 'Songti SC', serif;
   --mono: ui-monospace, Menlo, Consolas, monospace;
   --accent: #836015;
   --mid: #515466;
   --thin: #d9dbdd;
   --measure: min(880px, 90%);
-  color: #121218;
-  background: white;
+  --ink: #121218;
+  --paper: #fff;
+  --surface: #f5f5f1;
+  --date: #666977;
+  --brand: #a57212;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
   font: 400 16px/1.6 var(--sans);
   scrollbar-gutter: stable;
   scroll-padding-top: 66px;
   -webkit-text-size-adjust: 100%;
 }
+[data-theme=dark] {
+  color-scheme: dark;
+  --ink: #e9e6de;
+  --paper: #1b1b1a;
+  --surface: #262623;
+  --accent: #e4bd69;
+  --mid: #b9b6ac;
+  --date: #a19f97;
+  --thin: #42413c;
+  --brand: #edc472;
+}
+[data-theme=dark] .signature svg { filter: brightness(1.23) saturate(.85) }
 * { box-sizing: border-box }
 [hidden] { display: none !important }
 body, h1, h2, h3, h4, p { margin: 0 }
@@ -32,7 +51,7 @@ button, summary { cursor: pointer }
 .site-head nav { gap: 26px; font: 700 14px var(--sans) }
 .site-head nav a { padding: 10px 0 }
 .site-head svg { display: block }
-.site-head .wordmark { width: clamp(142px, 36vw, 172px); color: #a57212; padding-block: 7px }
+.site-head .wordmark { width: clamp(142px, 36vw, 172px); color: var(--brand); padding-block: 7px }
 .wordmark svg { width: 100%; height: auto }
 .masthead { border: 0; flex-direction: column; align-items: stretch; padding: 12px 0 }
 .masthead nav { order: -1; align-self: flex-end }
@@ -60,15 +79,18 @@ button, summary { cursor: pointer }
 .tools { position: absolute; top: 0; right: 0; height: 50px; gap: 16px }
 .tools button { flex: none; font: 600 14px var(--title); color: var(--mid); padding: 9px 0 }
 button[aria-pressed=true] { color: var(--accent); text-decoration: underline; text-underline-offset: 7px }
-#results h2 { font: 600 20px/1.35 var(--title); margin: 0 0 6px }
-#results { padding-top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px }
-.row { display: grid; grid-template-columns: 84px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 11px 0; flex: 1; font-size: 22px }
-.row time, .meta { font: 400 12px var(--mono); color: var(--mid); letter-spacing: .02em }
+#results h2 { font: 600 24px/1.35 var(--title); margin: 0 0 8px }
+#results { padding-top: 10px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px }
+.row { display: grid; grid-template-columns: 64px minmax(0,1fr); gap: 12px; align-items: baseline; padding: 9px 0; flex: 1; font-size: 18px }
+.row time { font: 400 13px var(--sans); font-variant-numeric: tabular-nums; letter-spacing: .045em; color: var(--date) }
+.meta { font: 400 12px var(--mono); color: var(--mid); letter-spacing: .02em }
 .post-title { font: 600 1em/1.4 var(--title); text-wrap: balance; font-synthesis: none }
 .post-title .han { font-weight: 700 }
+.row .post-title { font-weight: 450; line-height: 1.55 }
+.row .post-title .han { font-weight: 450 }
 .post-title .unit { display: inline-block; max-width: 100%; text-decoration: inherit }
 .row:is(:hover,:focus-visible) .post-title { text-decoration: underline 1px; text-decoration-skip-ink: none }
-.alternative:not(.row) { font: 500 13px var(--sans); padding: 12px 4px 12px 14px; text-decoration: none }
+.alternative:not(.row) { font: 500 13px var(--sans); padding: 10px 4px 10px 14px; text-decoration: none }
 .alternative:not(.row):hover { text-decoration: underline }
 @media (max-width: 740px) {
   .site-head { min-height: 62px }
@@ -76,15 +98,15 @@ button[aria-pressed=true] { color: var(--accent); text-decoration: underline; te
   .masthead { padding: 11px 0 12px }
   .tools { height: 46px; gap: 12px }
   .tools button { font-size: 13px }
-  #results h2 { font-size: 18px; margin-bottom: 6px }
-  #results { padding-top: 11px; gap: 16px }
-  .row { grid-template-columns: 40px minmax(0,1fr); gap: 10px; padding: 10px 0; font-size: 18px }
-  .row time { font-size: 11px }
+  #results h2 { font-size: 21px; margin-bottom: 6px }
+  #results { padding-top: 9px; gap: 21px }
+  .row { grid-template-columns: 42px minmax(0,1fr); gap: 12px; padding: 9px 0; font-size: 16px }
+  .row time { font-size: 12px }
   .alternative:not(.row) { padding-left: 8px; font-size: 12px }
 }
 
 /* Reading */
-.reading-bar { position: sticky; top: 0; background: white; z-index: 3; border-bottom: 1px solid var(--thin); font: 500 13px var(--sans) }
+.reading-bar { position: sticky; top: 0; background: var(--paper); z-index: 3; border-bottom: 1px solid var(--thin); font: 500 13px var(--sans) }
 .bar-inner { width: min(960px,92%); height: 50px; display: flex; align-items: center; gap: 20px; margin: auto; position: relative }
 .bar-inner a, .return-home { text-decoration: none }
 .bar-inner a:hover, .return-home:hover { text-decoration: underline }
@@ -94,7 +116,7 @@ button[aria-pressed=true] { color: var(--accent); text-decoration: underline; te
 .reading-bar summary { list-style: none; padding: 10px 0; color: var(--accent) }
 .reading-bar summary::-webkit-details-marker { display: none }
 .settings summary { font: 600 18px var(--serif) }
-.panel { position: absolute; right: 0; top: 100%; padding: 12px 22px; width: max-content; max-width: 100%; max-height: 66vh; overflow: auto; border: 1px solid var(--thin); background: white; box-shadow: 0 10px 40px #152c381a }
+.panel { position: absolute; right: 0; top: 100%; padding: 12px 22px; width: max-content; max-width: 100%; max-height: 66vh; overflow: auto; border: 1px solid var(--thin); background: var(--paper); box-shadow: 0 10px 40px #152c381a }
 .panel a { display: block; color: inherit; padding: 6px 0; line-height: 1.5 }
 .settings .panel { display: flex; gap: 18px; font-size: 15px }
 .settings button { min-height: 42px }
@@ -105,24 +127,24 @@ article > header { margin-bottom: 44px }
 .meta { display: flex; gap: 12px 24px; flex-wrap: wrap; align-items: baseline; margin-bottom: 20px }
 article h1.post-title { font-size: clamp(30px,4.6vw,46px); line-height: 1.36; color: var(--accent) }
 .return-home { display: block; padding-top: 20px; margin-top: 62px; border-top: 1px solid var(--thin); font-size: 14px }
-.prose { display: flow-root; font-size: calc(17px + var(--step, 0px)); line-height: 1.86 }
+.prose { display: flow-root; font-family: var(--body); font-size: calc(17px + var(--step, 0px)); line-height: 1.86 }
 [lang=en] .prose { font-size: calc(19px + var(--step, 0px)); line-height: 1.6 }
 [lang|=zh] .prose { font-variant-east-asian: simplified }
-[data-face=serif] .prose { font-family: var(--serif); font-size: calc(17.5px + var(--step)); font-weight: 500 }
-[lang=en][data-face=serif] .prose { font-size: calc(18px + var(--step)); font-weight: 400 }
 .prose p,.prose>ul,.prose>ol { margin: 0 0 1.15em }
 .prose li>p { margin-bottom: .4em }
 .prose :is(ul,ol) { padding-inline-start: 1.45em }
 .prose li { margin: .42em 0 }
 .prose li::marker { color: var(--accent) }
-.prose :is(h1,h2,h3,h4) { font: 700 1.44em/1.36 var(--sans); margin: 2.1em 0 .74em; text-wrap: pretty }
+.prose :is(h1,h2,h3,h4) { font: 700 1.44em/1.36 var(--body); margin: 2.1em 0 .74em; text-wrap: pretty }
 .prose h3 { font-size: 1.19em }
 .prose h4 { font-size: 1.06em }
 .prose blockquote { margin: 1.6em 0; padding: 0 0 0 1.2em; color: var(--mid); border-left: 2px solid var(--thin); font-size: .96em }
 .prose>blockquote:first-child { border: 0; padding: 0; margin: 0 }
 .prose hr { margin: 2.6em auto; width: 22%; border: 0; border-top: 1px solid var(--mid) }
 .prose pre,.prose .katex-display,.prose table { display: block; max-width: 100%; overflow: auto }
-.prose pre { line-height: 1.55; tab-size: 2; padding: 18px; font-size: 14px; margin: 1.8em 0; background: #f2f3ef!important }
+.prose pre { line-height: 1.55; tab-size: 2; padding: 18px; font-size: 14px; margin: 1.8em 0; background: var(--surface)!important }
+[data-theme=dark] .prose .astro-code, [data-theme=dark] .prose .astro-code span { color: var(--shiki-dark, var(--ink)) !important }
+[data-theme=dark] .prose img { background-color: #e9e6de; filter: brightness(.88) }
 .prose code { font: .85em/1.6 var(--mono) }
 .prose pre code { font-size: 1em }
 .prose table { border-collapse: collapse }
@@ -137,7 +159,6 @@ article h1.post-title { font-size: clamp(30px,4.6vw,46px); line-height: 1.36; co
   article h1.post-title { font-size: clamp(23px,6.8vw,32px) }
   [lang=en] article h1.post-title { font-size: 30px }
   .prose { font-size: calc(16px + var(--step, 0px)); line-height: 1.8 }
-  [data-face=serif] .prose { font-size: calc(16.8px + var(--step)); line-height: 1.84 }
   [lang=en] .prose { font-size: calc(18px + var(--step, 0px)); line-height: 1.56 }
   .prose blockquote { padding-left: .8em }
   .prose pre { padding: 14px; font-size: 13px }

@@ -1,4 +1,5 @@
 ---
+import ThemeToggle from './ThemeToggle.astro';
 import Signature from './Signature.astro';
 
 interface Props { home: boolean }
@@ -15,5 +16,6 @@ const { home } = Astro.props;
         <circle fill="currentColor" stroke="none" cx="4.5" cy="17.5" r="2"/>
       </svg>
     </a>
+    <ThemeToggle />
   </nav>
 </header>

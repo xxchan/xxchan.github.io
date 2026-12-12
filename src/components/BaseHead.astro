@@ -4,7 +4,6 @@ import "@fontsource-variable/dm-sans";
 import "@fontsource-variable/noto-serif-sc";
 import "@fontsource-variable/noto-sans-sc";
 import "@fontsource-variable/literata";
-import "@fontsource-variable/literata/wght-italic.css";
 import "../styles/global.css";
 
 export type ArticleMeta = {
@@ -45,6 +44,33 @@ function resolveAbsoluteUrl(path: string): string | null {
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script is:inline>
+  // Apply the saved choice before paint, including during Astro page swaps.
+  (() => {
+    const key = 'reader-theme';
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    function read() {
+      try { return localStorage.getItem(key); } catch { return null; }
+    }
+    let choice = read();
+    function apply(doc = document) {
+      doc.documentElement.dataset.theme = choice === 'light' || choice === 'dark'
+        ? choice : system.matches ? 'dark' : 'light';
+    }
+    apply();
+    system.addEventListener('change', () => apply());
+    document.addEventListener('astro:before-swap', e => apply(e.newDocument));
+    document.addEventListener('click', e => {
+      if (!e.target.closest?.('[data-theme-toggle]')) return;
+      choice = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      apply();
+      try { localStorage.setItem(key, choice); } catch {}
+    });
+    function sync() { choice = read(); apply(); }
+    addEventListener('storage', e => { if (e.key === key || !e.key) sync(); });
+    addEventListener('pageshow', e => { if (e.persisted) sync(); });
+  })();
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?xx" />
 {canonicalURL && <link rel="canonical" href={canonicalURL} />}
 <link rel="alternate" type="application/rss+xml" href="/rss.xml" title="xxchan" />
