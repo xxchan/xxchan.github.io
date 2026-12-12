@@ -112,7 +112,14 @@ button[aria-pressed=true] { color: var(--accent); text-decoration: underline; te
 .bar-inner > a, .bar-inner details { flex: none }
 .mini { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0 }
 .scrolled .mini { opacity: 1 }
-.reading-bar summary { list-style: none; padding: 10px 0; color: var(--accent) }
+.bar-inner > a, .bar-inner .theme-toggle, .bar-inner summary { color: var(--mid) }
+.bar-inner > a:is(:hover,:focus-visible),
+.bar-inner .theme-toggle:is(:hover,:focus-visible),
+.bar-inner summary:is(:hover,:focus-visible),
+.bar-inner details[open] > summary { color: var(--accent) }
+.bar-inner .theme-toggle { margin-inline: -10px }
+.bar-inner .theme-toggle svg { width: 15px; height: 15px; stroke-width: 1.9 }
+.reading-bar summary { list-style: none; padding: 10px 0 }
 .reading-bar summary::-webkit-details-marker { display: none }
 .panel { position: absolute; right: 0; top: 100%; padding: 12px 22px; width: max-content; max-width: 100%; max-height: 66vh; overflow: auto; border: 1px solid var(--thin); background: var(--paper); box-shadow: 0 10px 40px #152c381a }
 .panel a { display: block; color: inherit; padding: 6px 0; line-height: 1.5 }
