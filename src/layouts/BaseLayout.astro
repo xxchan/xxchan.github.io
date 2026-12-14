@@ -40,7 +40,7 @@ const alternates = props.alternates ?? [];
     {(home || Astro.url.pathname.startsWith('/about')) && <ClientRouter fallback="swap" />}
   </head>
   <body>
-    {!isArticle && <Header home={home} />}
+    <Header home={home} article={isArticle} />
     <main class:list={{ home, page: !home && !isArticle }}>
       <slot />
     </main>

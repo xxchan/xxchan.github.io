@@ -1,20 +1,26 @@
 ---
-import ThemeToggle from './ThemeToggle.astro';
 import type { MarkdownHeading } from 'astro';
 interface Props { title: string; headings: readonly MarkdownHeading[]; }
 const { title, headings } = Astro.props;
 const contents = headings.filter(h => h.depth <= 4);
+const sectionDepth = Math.min(...contents.map(h => h.depth));
 ---
 <div class="reading-bar">
   <div class="bar-inner">
     <a href="/" data-home>← 首页</a>
     <span class="mini" aria-hidden="true">{title}</span>
-    <ThemeToggle />
     {contents.length > 0 && (
       <details>
-        <summary>目录</summary>
+        <summary>目录<small hidden></small></summary>
         <nav class="panel" aria-label="本文目录">
-          {contents.map(h => <a style={{paddingInlineStart: Math.max(0,h.depth-2)+'em'}} href={'#'+encodeURIComponent(h.slug)}>{h.text}</a>)}
+          <a href="#" data-section>开头</a>
+          {contents.map(h => (
+            <a
+              data-section={h.depth === sectionDepth ? '' : undefined}
+              style={{ paddingInlineStart: (h.depth - sectionDepth) + 'em' }}
+              href={'#' + encodeURIComponent(h.slug)}
+            >{h.text}</a>
+          ))}
         </nav>
       </details>
     )}
@@ -27,6 +33,13 @@ const contents = headings.filter(h => h.depth <= 4);
   const article = document.querySelector('article')!;
   const track = bar.querySelector<HTMLElement>('.track')!;
   const toc = bar.querySelector('details');
+  const counter = bar.querySelector('small');
+  // Only the introduction and top-level sections count. Nested headings remain jump targets.
+  const sections = Array.from(bar.querySelectorAll<HTMLAnchorElement>('[data-section]'), link => ({
+    link,
+    heading: link.hash ? document.getElementById(decodeURIComponent(link.hash.slice(1))) : null,
+  }));
+  let current = -1;
   try {
     const last = JSON.parse(sessionStorage.getItem('last-post') || 'null');
     if (last?.post === location.pathname && typeof last.search === 'string' && (!last.search || last.search.startsWith('?'))) {
@@ -34,12 +47,38 @@ const contents = headings.filter(h => h.depth <= 4);
     }
   } catch {}
 
+  function sectionIndex() {
+    // Below the 66px anchor inset so a jump activates its heading.
+    let line = 80;
+    if (scrollY > 0 && Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight) {
+      // Several short final sections can share one scroll position. Honor an
+      // explicit jump there, otherwise finish on the last section.
+      const target = article.querySelector(':target')?.getBoundingClientRect().top;
+      line = target !== undefined && target >= bar.offsetHeight ? target : innerHeight;
+    }
+    return sections.findLastIndex(({ heading }, i) => i === 0 || (heading && heading.getBoundingClientRect().top <= line));
+  }
+
   function progress() {
     const distance = article.offsetTop + article.offsetHeight - innerHeight;
+    const pastTitle = title.getBoundingClientRect().bottom <= bar.offsetHeight;
+    const index = sectionIndex();
     track.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrollY / Math.max(1, distance))) + ')';
-    bar.classList.toggle('scrolled', title.getBoundingClientRect().bottom <= bar.offsetHeight);
+    bar.classList.toggle('scrolled', pastTitle);
+    if (counter && current !== index) {
+      sections[current]?.link.removeAttribute('aria-current');
+      current = index;
+      sections[current].link.setAttribute('aria-current', 'location');
+      counter.textContent = (index + 1) + '/' + sections.length;
+      counter.hidden = false;
+    }
   }
   if (toc) {
+    toc.addEventListener('toggle', () => {
+      if (!toc.open) return;
+      const panel = toc.querySelector('nav')!;
+      panel.scrollTop = sections[current].link.offsetTop - panel.clientHeight / 3;
+    });
     document.addEventListener('click', e => {
       if (e.target instanceof Element && (!toc.contains(e.target) || e.target.closest('a'))) toc.open = false;
     });
@@ -51,6 +90,7 @@ const contents = headings.filter(h => h.depth <= 4);
     });
   }
   addEventListener('scroll', progress, { passive: true });
+  addEventListener('hashchange', progress);
   addEventListener('resize', progress);
   new ResizeObserver(progress).observe(article);
   // An unavailable external image should still leave a link to its source.
