@@ -13,7 +13,7 @@ Agentic coding 或许是当下最火（最卷）的方向，一万家公司在�
 
 我平时很喜欢把玩各种 agentic coding tool，因此忍不住想锐评一番。这个领域无疑充满了大量的 hype，但仔细看，还是能分辨出不同产品间的差异，甚至整个行业的发展方向。
 
-Agent 能做什么不能做什么，以及如何用好它，这里面有很多**“手艺”**的成分。所以这事儿很难解释清楚，了解它们的最好方式还是得自己上手试。看再多别人的使用感受，都不如自己玩一把来得真切（但我还是忍不住想讲讲我的看法）。这篇文章，就是试图把我关于各种 AI coding 工具那些零散的观察和思考，整理成一篇比较长的文字。
+Agent 能做什么不能做什么，以及如何用好它，这里面有很多“**手艺**”的成分。所以这事儿很难解释清楚，了解它们的最好方式还是得自己上手试。看再多别人的使用感受，都不如自己玩一把来得真切（但我还是忍不住想讲讲我的看法）。这篇文章，就是试图把我关于各种 AI coding 工具那些零散的观察和思考，整理成一篇比较长的文字。
 
 ## 一些背景
 
@@ -21,7 +21,7 @@ Agent 能做什么不能做什么，以及如何用好它，这里面有很多**
 
 首先交代一下，我主要的工作是写开源流数据库 [RisingWave](https://github.com/risingwavelabs/risingwave)，一个超过 60 万行代码的 Rust 项目，还算比较复杂。虽然一些上下文明确的小活儿，我已经习惯了让 AI 来干，但说实话，我暂时还没有大规模、严肃地用 AI coding 去做那些真正困难的开发任务。同时，我也没仔细想过未来模型的能力边界，以及实现 agent 的具体技术难点在哪。所以，这篇文章主要基于我的直觉，是对各个工具的感性分析。另外也不是一篇教你怎么用、怎么选的攻略。
 
-不过给自己找补一下，我感觉之所以不敢大规模尝试，还是有原因的，主要还是**“穷人思维”**在作祟：Agent 还是太贵了！一个任务跑下来，随随便便就是 5 到 10 刀。这里可能存在一个杰文斯悖论：如果它变得更便宜，我反而会用得更多，最后花掉更多的钱……另外现在工具太多了，而要真正用出差异，可能得花上一周以上的时间去深度体验，但订阅和切换的成本又让人望而却步。
+不过给自己找补一下，我感觉之所以不敢大规模尝试，还是有原因的，主要还是“**穷人思维**”在作祟：Agent 还是太贵了！一个任务跑下来，随随便便就是 5 到 10 刀。这里可能存在一个杰文斯悖论：如果它变得更便宜，我反而会用得更多，最后花掉更多的钱……另外现在工具太多了，而要真正用出差异，可能得花上一周以上的时间去深度体验，但订阅和切换的成本又让人望而却步。
 
 下面开始正题。我们先按工具逐一分析，最后再聊些更宏观的话题。
 
@@ -37,7 +37,7 @@ Agent 能做什么不能做什么，以及如何用好它，这里面有很多**
 
 - **Simpler, unified pricing**
   Cursor 之前的定价模式有点臭名昭著，它引入了一个定义模糊的“fast request”，不同模型还对应不同的数量。新版统一成了“Requests”（其实也没太大区别）。
-  更重要的是很多人觉得一个月 20 刀很贵，我倒认为这一定价太低了，他们很可能在亏钱。按 request 计费本身就不太合理，尤其在 agent 时代，一个请求可能跑很久、烧很多 token。当然，这也可能是种**“健身房模式”**，让用量少或短对话的用户，来平衡高用量用户的成本。但另一个不合理之处在于，这会驱使它去优化 token 成本（比如压缩上下文），而用户想要的却是最大化的效果。
+  更重要的是很多人觉得一个月 20 刀很贵，我倒认为这一定价太低了，他们很可能在亏钱。按 request 计费本身就不太合理，尤其在 agent 时代，一个请求可能跑很久、烧很多 token。当然，这也可能是种“**健身房模式**”，让用量少或短对话的用户，来平衡高用量用户的成本。但另一个不合理之处在于，这会驱使它去优化 token 成本（比如压缩上下文），而用户想要的却是最大化的效果。
 
 - **Max mode**
   按照官方说法，“It's ideal for your hardest problems”。在我看来，这有点吹牛。我的理解是，Max mode 就是不再精细化管理上下文，同时上了 token-based billing。在过去，模型长上下文能力不强时，精细控制或许能省钱且效果好（因为模型会被无效信息误导）。但现在模型能力提升太快，这种控制反而成了负优化。有趣的是，像 Roo Code 这样的开源 BYOK 方案，一直宣传的就是“Include full context for max performance”。所以 Cursor 这波操作，有点像开倒车，或者说是早期的优化成了现在的技术债。他们那句“If you've used any CLI-based coding tool, Max mode will feel like that - but right in Cursor”给人的感觉更微妙了。既然我可以用 CLI-based agent，为什么还要在 Cursor 里用一个要额外收 20% margin 的版本呢？
@@ -57,7 +57,7 @@ Agent 能做什么不能做什么，以及如何用好它，这里面有很多**
   - Richer Chat responses：支持了 mermaid，以及 markdown table 渲染。说明 chat 体验还是有东西卷的（提升一点用户粘性）
   - 但总的来说 1.0 主要感觉是 marketing 为主的一个版本，并没有什么质变（相比之下 0.50 倒是更震惊我一点）
 
-与 Cursor 的激进大动作相应的则是 [Anysphere, which makes Cursor, has reportedly raised $900M at $9B valuation](https://techcrunch.com/2025/05/04/cursor-is-reportedly-raising-funds-at-9-billion-valuation-from-thrive-a16z-and-accel/)。对应 OpenAI 想要收购 windsurf 的新闻，可见 Cursor 急切的想要一统江湖的野心。融了这么多钱，我猜他们下一步很可能就是训练自己的模型。除此以外，它也完全有可能会收购市场上的其他玩家，成为一个整合者的角色。
+与 Cursor 的激进大动作相应的则是 [Anysphere, which makes Cursor, has reportedly raised \$900M at \$9B valuation](https://techcrunch.com/2025/05/04/cursor-is-reportedly-raising-funds-at-9-billion-valuation-from-thrive-a16z-and-accel/)。对应 OpenAI 想要收购 windsurf 的新闻，可见 Cursor 急切的想要一统江湖的野心。融了这么多钱，我猜他们下一步很可能就是训练自己的模型。除此以外，它也完全有可能会收购市场上的其他玩家，成为一个整合者的角色。
 
 #### 回过头来说，Cursor 到底好在哪？
 
@@ -71,7 +71,7 @@ Agent 能做什么不能做什么，以及如何用好它，这里面有很多**
 
 他们有一篇 [Our Problems](https://www.cursor.com/blog/problems-2024)，看他之前画的饼其实都是 AI-assisted coding 的范畴，现在感觉在 agent 的时代稍微有点过时了。AI assisted coding 的 UX 感觉还是有很多可以做的事情的，但现在大力做 Agent 的话可能会没那么优先了。
 
-所以，Cursor 的好在哪？它好在一种奇妙的组合拳上。它先用一个真正懂开发者的杀手级功能（那个无敌的 TAB Edit）抓住了最挑剔的核心用户，然后又敏锐地捕捉到了 Agent 的浪潮，在大众心中成功地将自己与“AI 编程”这个概念划上了等号，哪怕它的技术在现在并非最领先。这种**“硬核实力”**和**“抓风口能力”**的结合，再配上一点先发优势的“玄学”，最终成就了它现在的地位。
+所以，Cursor 的好在哪？它好在一种奇妙的组合拳上。它先用一个真正懂开发者的杀手级功能（那个无敌的 TAB Edit）抓住了最挑剔的核心用户，然后又敏锐地捕捉到了 Agent 的浪潮，在大众心中成功地将自己与“AI 编程”这个概念划上了等号，哪怕它的技术在现在并非最领先。这种“**硬核实力**”和“**抓风口能力**”的结合，再配上一点先发优势的“玄学”，最终成就了它现在的地位。
 
 现在如果你不知道什么工具最适合自己，那 Cursor 可能是一个比较稳的选择：有充足资金，不一定是最强但肯定差不到哪去。
 
@@ -137,7 +137,7 @@ Claude Code 其实并不只能跑在自己本地的 terminal 里，现在已经�
 
 #### 从“聪明”到“持久”的进化
 
-说回模型训练，Claude Code 宣称能独立跑七个小时，给我的感觉是：现在模型的“聪明程度”短期内好像有点提不上去了，于是大家开始发力做**“长期任务执行”**（所谓 Agent）——让模型持续工作得更久、更自主，并且能用工具来辅助提升自己。
+说回模型训练，Claude Code 宣称能独立跑七个小时，给我的感觉是：现在模型的“聪明程度”短期内好像有点提不上去了，于是大家开始发力做“**长期任务执行**”（所谓 Agent）——让模型持续工作得更久、更自主，并且能用工具来辅助提升自己。
 
 在使用中，能很明显地观察到模型的一些新行为：
 
@@ -157,9 +157,9 @@ Claude Code 其实并不只能跑在自己本地的 terminal 里，现在已经�
 他们的 [“**Frequently Ignored Feedback**”](https://ampcode.com/fif) 也很有意思（用户：我要 xxx；amp：不，你不要），体现出他们对 Agent 的深刻理解：
 
 > - Requiring edit-by-edit approval traps you in a **local maximum** by impeding the agentic feedback loop. You’re not giving the agent a chance to iterate on its first draft through review, diagnostics, compiler output, and test execution. If you find that the agent rarely produces good enough code on its own, **instead of trying to “micro-manage” it,** we recommend writing **more detailed prompts** and improving your **`AGENT.md` files**.
-> - Making the costs salient will make devs use it less than they should. Customers tell us they don’t want their devs worrying about 10 cents here and there. We all know the dev who buys $5 coffee daily but won’t pay for a tool that improves their productivity.
+> - Making the costs salient will make devs use it less than they should. Customers tell us they don’t want their devs worrying about 10 cents here and there. We all know the dev who buys \$5 coffee daily but won’t pay for a tool that improves their productivity.
 
-非常 Opinionated，有点**“果味”**。
+非常 Opinionated，有点“**果味**”。
 
 除此以外，他们还做了个 leader board & share thread 功能，很有意思，可以在团队内激起一些奇妙的火花。
 
@@ -187,7 +187,7 @@ Claude Code 其实并不只能跑在自己本地的 terminal 里，现在已经�
 
 这是我第一次真切地感受到 agent 烧钱的威力。我让它处理一个 issue，它可以自主探索出一个框架（花了 2 个 ACU，每个 2.25 美元）。但后面让他改 bug，就有点改不对了，开始乱撞，很快就飙到了 4 个 ACU，20 刀迅速蒸发。或许现在的最佳用法是，先用它生成一个初版，然后手工或用 Cursor 精修。（当然，现在 Cursor 也有了 background agent，界限开始模糊了。）
 
-对 devin（包括现在 Curosr remote agent）来说，还有一笔 vCPU 的钱。例如 m5.4xlarge（16C64G）ondeman $0.768/h。其实相比 token 并不算很贵……
+对 devin（包括现在 Curosr remote agent）来说，还有一笔 vCPU 的钱。例如 m5.4xlarge（16C64G）ondeman \$0.768/h。其实相比 token 并不算很贵……
 
 在 Agent 成为大热门之后，**Devin** 直接受 Cursor、claude code、Codex 等各个方向的夹击了。
 
@@ -213,7 +213,7 @@ Vercel 这家公司一直很讲究“品味”，他们凭借在前端领域的�
 
 ### Bolt / Replit / Lovable：“想法到应用” Vibe Coding platform
 
-这一类的产品，其实有点大同小异。它们都是端到端的全栈平台，或者叫 app builder，有个更好听的名字叫**“idea to app”**。
+这一类的产品，其实有点大同小异。它们都是端到端的全栈平台，或者叫 app builder，有个更好听的名字叫“**idea to app**”。
 
 相比 Cursor，他们解决的痛点一是部署（包括前后端以及数据库），二是更丝滑的 vibe coding 体验：我在 Cursor 里生成的代码反正也不看，为什么还要展示 code diff？直接 chat - live preview 才是更直接的体验。另外它们应该有一定的项目模板成分，让首条 prompt to app 的体验感受非常好。
 
@@ -372,7 +372,7 @@ AI coding 还可以细分为几个小方向。一个产品可能会跨多个方�
 
 #### 普通人到底该怎么选？
 
-总的来说，现在所有的工具都处于一个“still early, but already useful (if used correctly)”的阶段。它们在简单的小活儿或生成 demo 上表现不错，但在复杂场景下，则非常考验使用者的**“手艺”**。
+总的来说，现在所有的工具都处于一个“still early, but already useful (if used correctly)”的阶段。它们在简单的小活儿或生成 demo 上表现不错，但在复杂场景下，则非常考验使用者的“**手艺**”。
 
 这门“手艺”既包括 prompt engineering 的技巧，也包括对代码和 Agent 工作原理的理解。“了解 ai 能力边界”也是个有点说烂了的东西。所以，未来能把 Agent 用得最好的，大概率还是专业人士。这就像专业摄影师和普通人的手机拍照，工具模糊了专业间的边界（比如工程师可以搞设计，PM 可以写 demo），但最终还是拉开了上限。
 
